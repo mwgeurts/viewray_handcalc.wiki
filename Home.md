@@ -1,3 +1,3 @@
-Welcome to the viewray_handcalc wiki! Check back soon for more information.
+The ViewRay Secondary Dose Calculator Tool tool was developed to read in ViewRay™ fixed conformal plan reports, extract the beam data (angle, field size, depth, etc.), and recalculate the beam time using a two-dimensional (2D) dose calculation algorithm using simplified measured beam data. The planned beam time is then compared to the recalculated beam time to check for major dosimetric discrepancies. A report can also be printed to document the check.
 
-MATLAB® is a registered trademark of MathWorks Inc. ViewRay™ is a registered trademark of ViewRay Incorporated.
+MATLAB® is a registered trademark of MathWorks Inc. ViewRay is a registered trademark of ViewRay Incorporated.
