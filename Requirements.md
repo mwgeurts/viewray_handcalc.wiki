@@ -32,7 +32,7 @@ To determine which requirements apply to a given software version, trace the req
 | Rationale | To automate the secondary dose check process, the tool should be capable of extracting the necessary input parameters from a text plan report and re-calculate the beam on time for all fixed conformal beams for comparison to the planned beam time.  |
 | Users | Medical physicist |
 | Preconditions | The user has generated a plan text report for a fixed conformal plan  |
-| Course of Events | <ol><li>The user browses to and selects a plan text file to load<li>The tool extracts relevant dose calculation parameters for each beam<li>The tool displays the relevant parameters and re-calculated beam on time<li>The tool computes the difference between planned and re-calculated time</ol> |
+| Course of Events | <ol><li>The user browses to and selects a plan text file to load<li>The tool extracts relevant dose calculation parameters for each beam<li>The tool displays the relevant parameters and re-calculated beam on time<li>The tool computes and displays the difference between planned and re-calculated time</ol> |
 | Version | 1.0.0 and forward |
 
 | ID | C |
@@ -50,13 +50,24 @@ To determine which requirements apply to a given software version, trace the req
 | Rationale | Following Use Cases B and C, the user should be able to generate a report that documents the secondary calculation that can be saved in the patient's EMR |
 | Users | Medical physicist |
 | Preconditions | The user has loaded a plan report into the tool and re-calculated the beam on time  |
-| Course of Events | <ol><li>The user clicks a button to print the plan report<li>The tool creates a PDF report containing the patient and machine information and calculation results for each beam</ol> |
+| Course of Events | <ol><li>The user clicks a button to print the plan report<li>The tool creates a PDF report containing the patient and machine information and calculation results for each beam<li>The PDF report opens using the default system application</ol> |
+| Version | 1.0.0 and forward |
+
+| ID | E |
+|----|---|
+| Summary | Calculate decay-corrected time to compare to delivery time |
+| Rationale | Although the primary use case of the application is to check the planned beam on time, a secondary use case is to use the tool to verify that the (decay corrected) delivery beam on times are also consistent with the secondary check |
+| Users | Medical physicist |
+| Preconditions | The user has loaded a plan report into the tool and re-calculated the beam on time  |
+| Course of Events | <ol><li>The tool loads source calibration information from a plan or source calibration report<li>The tool displays the source calibration parameters<li>The tool uses the source calibration parameters to decay correct each calculated beam on time to the current time<li>The tool displays the decay corrected time</ol> |
 | Version | 1.0.0 and forward |
 
 ## User Interface Requirements
 
 | ID | Case | Step | Requirement |
 |----|------|------|-------------|
+| U001 | B | 3 | A graphical user interface shall open when the user executes HandCalcUI |
+
 
 
 ## Functional Requirements
