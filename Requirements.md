@@ -67,7 +67,10 @@ To determine which requirements apply to a given software version, trace the req
 | ID | Case | Step | Requirement |
 |----|------|------|-------------|
 | U001 | B | 3 | A graphical user interface shall open when the user executes HandCalcUI |
-
+| U002 | B | 3 | The interface shall include a table for displaying patient information |
+| U003 | E | 2 | The interface shall include a table for displaying source calibration information |
+| U004 | B | 3 | The interface shall include a table for displaying beam information |
+| U005 | B | 1 | The interface shall include a button to __Browse__ for a plan report |
 
 
 ## Functional Requirements
