@@ -28,11 +28,29 @@ To determine which requirements apply to a given software version, trace the req
 
 | ID | B |
 |----|---|
-| Summary | Extract secondary dose calculation input parameters from a plan text report |
-| Rationale | To automate the secondary dose check process, the tool should be capable of extracting the necessary input parameters from a text plan report for all fixed conformal beams.  |
+| Summary | Extract secondary dose calculation input parameters from a plan text report and compute the beam on time |
+| Rationale | To automate the secondary dose check process, the tool should be capable of extracting the necessary input parameters from a text plan report and re-calculate the beam on time for all fixed conformal beams for comparison to the planned beam time.  |
 | Users | Medical physicist |
 | Preconditions | The user has generated a plan text report for a fixed conformal plan  |
-| Course of Events | <ol><li></ol> |
+| Course of Events | <ol><li>The user browses to and selects a plan text file to load<li>The tool extracts relevant dose calculation parameters for each beam<li>The tool displays the relevant parameters and re-calculated beam on time<li>The tool computes the difference between planned and re-calculated time</ol> |
+| Version | 1.0.0 and forward |
+
+| ID | C |
+|----|---|
+| Summary | Extract secondary dose calculation parameters from a PDF report |
+| Rationale | As an extension to Use Case C, the tool should be capable of extracting the same parameters from a PDF plan report |
+| Users | Medical physicist |
+| Preconditions | The user has generated a PDF text report for a fixed conformal plan  |
+| Course of Events | <ol><li>The user browses to and selects a plan PDF file to load<li>The tool extracts relevant dose calculation parameters for each beam</ol> |
+| Version | 1.0.0 and forward |
+
+| ID | D |
+|----|---|
+| Summary | Generate report for secondary dose calculation |
+| Rationale | Following Use Cases B and C, the user should be able to generate a report that documents the secondary calculation that can be saved in the patient's EMR |
+| Users | Medical physicist |
+| Preconditions | The user has loaded a plan report into the tool and re-calculated the beam on time  |
+| Course of Events | <ol><li>The user clicks a button to print the plan report<li>The tool creates a PDF report containing the patient and machine information and calculation results for each beam</ol> |
 | Version | 1.0.0 and forward |
 
 ## User Interface Requirements
