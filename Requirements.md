@@ -32,7 +32,7 @@ To determine which requirements apply to a given software version, trace the req
 | Rationale | To automate the secondary dose check process, the tool should be capable of extracting the necessary input parameters from a text plan report and re-calculate the beam on time for all fixed conformal beams for comparison to the planned beam time.  |
 | Users | Medical physicist |
 | Preconditions | The user has generated a plan text report for a fixed conformal plan  |
-| Course of Events | <ol><li>The user browses to and selects a plan text file to load<li>The tool extracts relevant dose calculation parameters for each beam<li>The tool displays the relevant parameters and re-calculated beam on time<li>The tool computes and displays the difference between planned and re-calculated time</ol> |
+| Course of Events | <ol><li>The user executes the ViewRay Secondary Dose Calculation Tool MATLAB application<li>The user browses to and selects a plan text file to load<li>The tool extracts relevant dose calculation parameters for each beam<li>The tool displays the relevant parameters and re-calculated beam on time<li>The tool computes and displays the difference between planned and re-calculated time as well as the average difference<li>The user clears the data and loads another plan</ol> |
 | Version | 1.0.0 and forward |
 
 | ID | C |
@@ -59,31 +59,43 @@ To determine which requirements apply to a given software version, trace the req
 | Rationale | Although the primary use case of the application is to check the planned beam on time, a secondary use case is to use the tool to verify that the (decay corrected) delivery beam on times are also consistent with the secondary check |
 | Users | Medical physicist |
 | Preconditions | The user has loaded a plan report into the tool and re-calculated the beam on time  |
-| Course of Events | <ol><li>The tool loads source calibration information from a plan or source calibration report<li>The tool displays the source calibration parameters<li>The tool uses the source calibration parameters to decay correct each calculated beam on time to the current time<li>The tool displays the decay corrected time</ol> |
+| Course of Events | <ol><li>The tool loads source calibration information from a source calibration report<li>The tool displays the source calibration parameters<li>The tool uses the source calibration parameters to decay correct each calculated beam on time to the current time<li>The tool displays the decay corrected time</ol> |
 | Version | 1.0.0 and forward |
 
 ## User Interface Requirements
 
 | ID | Case | Step | Requirement |
 |----|------|------|-------------|
-| U001 | B | 3 | A graphical user interface shall open when the user executes HandCalcUI |
-| U002 | B | 3 | The interface shall include a table for displaying patient information |
-| U003 | E | 2 | The interface shall include a table for displaying source calibration information |
-| U004 | B | 3 | The interface shall include a table for displaying beam information |
-| U005 | B | 1 | The interface shall include a button to __Browse__ for a plan report |
-
+| U001 | B | 4 | A graphical user interface shall open when the user executes HandCalcUI |
+| U002 | B | 4 | The interface shall include a table for displaying patient ID, name, birthdate, diagnosis, prescription, number of fractions, density image, density overrides, plan name, and plan approval |
+| U003 | B | 4 | The interface shall include a table for displaying machine name, serial number, software version, model, institution, and planning source strength |
+| U004 | E | 2 | The interface shall include a table for displaying source calibration strengths for each head |
+| U005 | B | 4 | The interface shall include a table for displaying beam angle, group, type, isocenter, field size, calculation point, dose, weight, SSD, depth, effective depth, OAD, planned time, TPR, Scp, OAR, couch factor, and calculated time |
+| U006 | B | 2 | The interface shall include a button to __Browse__ for a plan report |
+| U007 | D | 1 | The interface shall include a __Print Report__ button to generate a report |
+| U008 | B | 6 | The interface shall include a __Clear Data__ button |
+| U009 | B | 5 | The beams table shall include the difference between planned and calculated beam on times | 
+| U010 | B | 5 | The interface shall include a field to display the average difference |
+| U011 | B | 5 | The average difference field will display green if within 5%, yellow if 5-10%, and red otherwise |
+| U012 | E | 4 | The beams table shall include the decay corrected time |
 
 ## Functional Requirements
 
 | ID | Case | Step | Requirement |
 |----|------|------|-------------|
-
+| F001 | B | 1 | If not all components of the application are present, the application shall throw an error to the user |
+| F002 | B | 2 | Upon clicking __Browse__, a navigation window will appear allowing the user to select a text (.txt) file |
+| F003 | C | 1 | Upon clicking __Browse__, a navigation window will appear allowing the user to select a PDF (.pdf) file |
+| F004 | B | 2 | If the user does not select a file, the application will resume without error |
+| F005 | B | 2 | If the user provides an invalid file, he/she shall be notified |
+| F006 | B | 4 | ParsePlanReportText shall extract from a plan text report the patient ID, name, birthdate, diagnosis, prescription, plan name, plan approval, plan ID, last modified date, physician, physicist, dosimetrist, machine name, serial number, software version, equipment model, institution, department, beam on time type, prescription dose, prescription point/volume and coverage percent, dose per fraction, patient orientation, couch position, point coordinates, density ct, density overrides, and beam group, isocenter point, angle, planned time, beam type, field size, calculation point, normalization, SSD, physical depth, effective depth, and OAD for each _used_ beam |
+| F007 | C | 2 | ParsePlanReportPDF shall extract from a plan PDF report the patient name, plan name, last modified date, patient ID, MRN, birthdate, institution, version, isotope, prescription approval, contour approval, image approval, plan approval, calendar approval, dose model, coil calculation, auto-normalization, inter-digitation, resolution, deformation setting, total delivery time, patient orientation, planning activity, planning strength, source activity, source strength,  prescription volume/point, diagnosis, prescription dose, prescription coverage, number of fractions, dose per fraction, previous dose, couch position, point name, point coordinates, point dose, point assigned beams, density CT, density overrides, and angle, group, type, number of segments, planned time, field size, isocenter point, calculation point, field size, weight point, SSD, physical depth, effective depth, and OAD for each _used_ beam |
+| F008 | E | 1 | ParseSourceTrackingPDF shall extract from a calibration PDF report the system name, serial number, and source ID, activity, and strength for each source |
 
 ## Performance Requirements
 
 | ID | Case | Step | Requirement |
 |----|------|------|-------------|
-
 
 ## Compatibility Requirements
 
