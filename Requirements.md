@@ -23,7 +23,7 @@ To determine which requirements apply to a given software version, trace the req
 | Rationale | This is the first primary use case for this application, where the user knows the input parameters for a secondary dose calculation (dose, depth, SSD, etc.) and is looking to calculate the beam on time for a given source strength.  |
 | Users | Medical physicist |
 | Preconditions | The tool has tabulated TPR, Scp, and other reference data  |
-| Course of Events | <ol><li>The user calls CalculateBeamTime() with the provided input parameters as arguments<li>The tool calculates and returns the beam on time as a structure</ol> |
+| Course of Events | <ol><li>The user calls `CalculateBeamTime()` with the provided input parameters as arguments<li>The tool calculates and returns the beam on time as a structure</ol> |
 | Version | 1.0.0 and forward |
 
 | ID | B |
@@ -97,21 +97,40 @@ To determine which requirements apply to a given software version, trace the req
 | F012 | B | 5 | The tool shall compute and display the beam on time difference as _(calculated - planned)/planned_ |
 | F013 | B | 5 | The tool shall compute and display the average beam on time difference using a weighted sum: `sum(beam weight * difference)/sum(beam weight)` |
 | F014 | E | 4 | The tool shall compute and display the decay corrected time using the following equation, where _half life_ is the half life of Co-60: `calculated time * planning source strength/calibrated source strength * 1/exp(-log(2)/half life * (current date - calibration date))` |
-
+| F015 | B | 6 | Upon clicking __Clear Data__, the weighted mean difference field, plan report field, and the patient, machine, and beams UI tables will clear |
+| F016 | D | 2 | Upon clicking __Print Report__, a report will be generated containing the same patient, machine, source calibration, and beams data as the UI |
+| F017 | D | 2 | Upon clicking __Print Report__, the report will be saved as a PDF file |
+| F018 | D | 3 | Upon clicking __Print Report__, the PDF report file will open using the default system application |
 
 ## Performance Requirements
 
 | ID | Case | Step | Requirement |
 |----|------|------|-------------|
+| P001 | B | 1 | The application shall load in less than 2 seconds on modern hardware |
+| P002 | B | 3 | The application shall load and calculate the beam on time of a plan text report containing six beams in less than 2 seconds on modern hardware |
+| P003 | C | 2 | The application shall load and calculate the beam on time of a plan PDF report containing six beams in less than 2 seconds on modern hardware |
+| P004 | D | 2 | The application shall generate a report in less than 2 seconds on modern hardware |
 
 ## Compatibility Requirements
 
 | ID | Case | Step | Requirement |
 |----|------|------|-------------|
-
+| C001 | B | 1 | The application shall run successfully on 64-bit Windows 7 |
+| C002 | B | 1 | The application shall run successfully on the latest version of Mac OSX |
+| C003 | B | 1 | The application shall run successfully using MATLAB R2015a |
+| C004 | B | 2 | The application shall be able to successfully extract a ViewRay version 3.4 plan text report |
+| C005 | B | 2 | The application shall be able to successfully extract a ViewRay version 3.5 plan text report |
+| C006 | C | 1 | The application shall be able to successfully extract a ViewRay version 4.0 plan text report |
+| C007 | C | 1 | The application shall be able to successfully extract a ViewRay version 3.4 plan PDF report |
+| C008 | C | 1 | The application shall be able to successfully extract a ViewRay version 3.5 plan PDF report |
+| C009 | C | 1 | The application shall be able to successfully extract a ViewRay version 4.0 plan PDF report |
 
 ## Documentation Requirements
 
 | ID | Case | Step | Requirement |
 |----|------|------|-------------|
-| D001 | A | 1 | Documentation shall be provided to describe how to install the application |
+| D001 | B | 1 | Documentation shall be provided to describe how to install the application |
+| D002 | B | 1 | Documentation shall be provided to describe how to run the application |
+| D003 | A | 1 | Documentation shall be provided on how to run `CalculateBeamTime()` |
+| D004 | B | 3 | Documentation shall be provided on how to run `ParsePlanReportText()` |
+| D005 | C | 2 | Documentation shall be provided on how to run `ParsePlanReportPDF()` |
