@@ -9,7 +9,6 @@ The following wiki pages contain additional information about this application. 
 * [[Computational Methods]]: here you will find details on the algorithms and methods used by this application 
 * [[Development Concepts]]: describes the software development methodology in use to develop and maintain this application
 * [[Installation and Use]]: details instructions on how to install, adjust global parameters, and execute the application (compatibility and dependency information can be found below)
-* [[Measurement Instructions]]: provides an example procedure to collect the measured data analyzed by this application
 * [[Plan Report Parser]]: describes what values are extracted from PDF and text plan reports
 * [[Reference Data]]: describes how the reference beam data is stored, how it was obtained, and where it is used by this application
 * [[Requirements]]: lists use cases and software requirements established to govern the application
