@@ -10,7 +10,7 @@
 * [[Computational Methods]]
 * [[Validation Results]]
 * [[Source Calibration Report]]
-* [[Adjusting Reference Data]]
+* [[Reference Data]]
 * [[Plan Report Parser]]
 
 ###For Developers
