@@ -116,14 +116,20 @@ To determine which requirements apply to a given software version, trace the req
 | ID | Case | Step | Requirement |
 |----|------|------|-------------|
 | C001 | B | 1 | The application shall run successfully on 64-bit Windows 7 |
-| C002 | B | 1 | The application shall run successfully on the latest version of Mac OSX |
-| C003 | B | 1 | The application shall run successfully using MATLAB R2015a |
-| C004 | B | 2 | The application shall be able to successfully extract a ViewRay version 3.4 plan text report |
-| C005 | B | 2 | The application shall be able to successfully extract a ViewRay version 3.5 plan text report |
-| C006 | C | 1 | The application shall be able to successfully extract a ViewRay version 4.0 plan text report |
-| C007 | C | 1 | The application shall be able to successfully extract a ViewRay version 3.4 plan PDF report |
-| C008 | C | 1 | The application shall be able to successfully extract a ViewRay version 3.5 plan PDF report |
-| C009 | C | 1 | The application shall be able to successfully extract a ViewRay version 4.0 plan PDF report |
+| C002 | B | 1 | The application shall run successfully on 64-bit Windows 10 |
+| C003 | B | 1 | The application shall run successfully on Ubuntu 14 LTS |
+| C004 | B | 1 | The application shall run successfully on Ubuntu 15 |
+| C005 | B | 1 | The application shall run successfully on 64-bit Windows 7 |
+| C006 | B | 1 | The application shall run successfully on the latest version of Mac OSX |
+| C007 | B | 1 | The application shall run successfully using MATLAB R2014a |
+| C008 | B | 1 | The application shall run successfully using MATLAB R2015a |
+| C009 | B | 1 | The application shall run successfully using MATLAB R2016a |
+| C010 | B | 2 | The application shall be able to successfully extract a ViewRay version 3.4 plan text report |
+| C011 | C | 1 | The application shall be able to successfully extract a ViewRay version 3.4 plan PDF report |
+| C012 | B | 2 | The application shall be able to successfully extract a ViewRay version 3.5 plan text report |
+| C013 | C | 1 | The application shall be able to successfully extract a ViewRay version 3.5 plan PDF report |
+| C014 | B | 2 | The application shall be able to successfully extract a ViewRay version 4.0 plan text report |
+| C015 | C | 1 | The application shall be able to successfully extract a ViewRay version 4.0 plan PDF report |
 
 ## Documentation Requirements
 
