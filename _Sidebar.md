@@ -1,11 +1,11 @@
-###General Information
+### General Information
 
 * [[Home]]
 * [[Installation and Use]]
 * [[Software Compatibility]]
 * [[Troubleshooting]]
 
-###For Physicists
+### For Physicists
 
 * [[Computational Methods]]
 * [[Validation Results]]
@@ -13,7 +13,7 @@
 * [[Reference Data]]
 * [[Plan Report Parser]]
 
-###For Developers
+### For Developers
 
 * [[Development Concepts]]
 * [[Requirements]]
